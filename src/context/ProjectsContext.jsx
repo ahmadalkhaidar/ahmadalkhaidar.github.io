@@ -1,58 +1,26 @@
-import { useState, createContext } from 'react';
+import { createContext, useState } from 'react';
 import { projectsData } from '../data/projects';
 
 export const ProjectsContext = createContext();
 
-export const ProjectsProvider = (props) => {
-	const [projects, setProjects] = useState(projectsData.slice(0, 6));
-	const [visibleProjectsCount, setVisibleProjectsCount] = useState(6);
-	const [searchProject, setSearchProject] = useState('');
-	const [selectProject, setSelectProject] = useState('');
-	const [filteredProjects, setFilteredProjects] = useState(projectsData);
-
-	const loadMoreProjects = () => {
-		setVisibleProjectsCount(prevCount => {
-			const newCount = prevCount + 6;
-			setProjects(filteredProjects.slice(0, newCount));
-			return newCount;
-		});
-	};
-
-	const hasMoreProjects = visibleProjectsCount < filteredProjects.length;
-
-	const searchProjectsByTitle = (title) => {
-		const result = projectsData.filter(item =>
-			item.title.toLowerCase().includes(title.toLowerCase())
-		);
-		setFilteredProjects(result);
-		setProjects(result.slice(0, 6));
-		setVisibleProjectsCount(6);
-	};
-
-	const selectProjectsByCategory = (category) => {
-		const result = category == "" ? projectsData : projectsData.filter(item =>
-			item.category.toLowerCase() === category.toLowerCase()
-		);
-		setFilteredProjects(result);
-		setProjects(result.slice(0, 6));
-		setVisibleProjectsCount(6);
-	};
+export const ProjectsProvider = ({ children }) => {
+	const [visibleCount, setVisibleCount] = useState(6);
+	const [searchProject, setSearch] = useState('');
+	const [selectProject, setCategory] = useState('');
+	const filtered = projectsData.filter((project) =>
+		project.title.toLowerCase().includes(searchProject.trim().toLowerCase()) &&
+		(!selectProject || project.category === selectProject)
+	);
+	const setSearchProject = (value) => { setSearch(value); setVisibleCount(6); };
+	const setSelectProject = (value) => { setCategory(value); setVisibleCount(6); };
 
 	return (
-		<ProjectsContext.Provider
-			value={{
-				projects,
-				searchProject,
-				setSearchProject,
-				searchProjectsByTitle,
-				selectProject,
-				setSelectProject,
-				selectProjectsByCategory,
-				loadMoreProjects,
-				hasMoreProjects,
-			}}
-		>
-			{props.children}
-		</ProjectsContext.Provider>
+		<ProjectsContext.Provider value={{
+			projects: filtered.slice(0, visibleCount),
+			searchProject, setSearchProject, selectProject, setSelectProject,
+			loadMoreProjects: () => setVisibleCount((count) => count + 6),
+			hasMoreProjects: visibleCount < filtered.length,
+			resultCount: filtered.length,
+		}}>{children}</ProjectsContext.Provider>
 	);
 };

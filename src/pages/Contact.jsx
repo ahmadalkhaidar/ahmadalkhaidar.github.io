@@ -1,23 +1,16 @@
-import { motion } from 'framer-motion';
 import ContactDetails from '../components/contact/ContactDetails';
 import ContactForm from '../components/contact/ContactForm';
+import PageMetadata from '../components/shared/PageMetadata';
 
-const Contact = () => {
-	return (
-		<motion.div
-			initial={{ opacity: 0 }}
-			animate={{ opacity: 1 }}
-			transition={{
-				ease: 'easeInOut',
-				duration: 0.5,
-				delay: 0.1,
-			}}
-			className="container mx-auto flex flex-col-reverse lg:flex-row py-5 lg:py-10 lg:mt-10"
-		>
-			<ContactForm />
+const Contact = () => (
+	<div className="container page-section">
+		<PageMetadata title="Contact" />
+		<div className="section-heading"><h1>Contact</h1></div>
+		<div className="contact-layout">
 			<ContactDetails />
-		</motion.div>
-	);
-};
+			<ContactForm />
+		</div>
+	</div>
+);
 
 export default Contact;

@@ -1,13 +1,8 @@
-const AboutClientSingle = ({ title, image }) => {
-	return (
-		<>
-			<img
-				src={image}
-				className="w-64 py-5 px-10 rounded-lg mb-8 cursor-pointer"
-				alt={title}
-			/>
-		</>
-	);
-};
+const AboutClientSingle = ({ title, image }) => (
+	<figure className="credential-card">
+		<img src={image} alt="" width="160" height="96" loading="lazy" decoding="async" />
+		<figcaption>{title}</figcaption>
+	</figure>
+);
 
 export default AboutClientSingle;

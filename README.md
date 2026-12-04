@@ -1,1 +1,71 @@
-Ahmad Al Khaidar Portofolio Project
+# Ahmad Al Khaidar Portfolio
+
+Portofolio React 18, React Router, dan Tailwind CSS untuk [ahmadalkhaidar.github.io](https://ahmadalkhaidar.github.io). Konten utama berasal dari data repository; tidak ada backend untuk formulir kontak.
+
+## Pengembangan
+
+Gunakan Node.js 22 dan Yarn Classic 1.22 (sesuai `yarn.lock`).
+
+```sh
+yarn install --frozen-lockfile
+yarn start
+```
+
+## Pemeriksaan
+
+```sh
+yarn lint
+yarn test --watchAll=false --runInBand
+yarn build
+```
+
+Gunakan `yarn preview` setelah build untuk memeriksa output produksi di `http://127.0.0.1:4173`, termasuk fallback 404 ala GitHub Pages.
+
+CSS Tailwind dikompilasi langsung oleh Create React App dari `src/css/tailwind.css`. `src/css/App.css` menyimpan token visual, layout, focus state, dan aturan reduced motion. Tidak perlu menyalin CSS hasil generate ke source.
+
+## GitHub Pages
+
+Workflow `.github/workflows/pages.yml` menjalankan lint, tes, dan build untuk PR/push ke `main`. Deploy hanya berjalan dari `main` setelah semua pemeriksaan lulus. Pilih **Settings → Pages → Source → GitHub Actions** di repository. Ikuti [panduan resmi GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+
+Output statis berada di `build/`. `homepage` tetap menunjuk ke root domain pengguna, bukan subfolder nama repository. HashRouter mempertahankan tautan seperti `/#/projects/1` agar refresh bekerja pada hosting statis. `public/404.html` mengarahkan URL lama seperti `/projects/1` ke hash route yang sama.
+
+Perintah lama `yarn deploy` tetap tersedia untuk publikasi ke branch `gh-pages` bila metode tersebut yang dipilih; jangan gunakan dua metode deploy sekaligus.
+
+Metadata Open Graph tersedia pada HTML awal untuk beranda. Judul dan deskripsi diperbarui di browser saat berpindah halaman. Pratinjau sosial khusus setiap proyek dan pengindeksan setiap hash route memerlukan prerender/SSG; itu belum diterapkan.
+
+## Konten dan aset
+
+- Profil, pendidikan, keterampilan, dan seluruh deskripsi/tautan proyek tetap bersumber dari `src/data/`.
+- Foto asli dan screenshot asli tetap disimpan. Foto tampilan serta thumbnail proyek memakai turunan yang lebih kecil; viewer galeri menggunakan screenshot asli.
+- Untuk membangun ulang turunan gambar di Windows: `powershell -File scripts/optimize-images.ps1`. Aset hasilnya disimpan di repository sehingga build Linux tidak memerlukan System.Drawing.
+- Formulir kontak membuka aplikasi email melalui `mailto:`; pengunjung menyelesaikan pengiriman di aplikasi tersebut.
+
+### Favicon
+
+Favicon memakai monogram A geometris putih pada bidang navy `#142c43`. Sumber yang dapat diedit ada di `public/favicon.svg`, tanpa ketergantungan font.
+
+Paketnya meliputi SVG, ICO 16/32/48 piksel, PNG 16/32/192/512 piksel, dan Apple Touch Icon 180 piksel. Untuk membangun ulang hasil ekspor di Windows, jalankan `powershell -File scripts/generate-favicons.ps1`. File hasil ekspor disimpan di repository; build produksi tidak memerlukan alat konversi gambar.
+
+Referensi ikon menggunakan versi `?v=a1` untuk menyegarkan cache favicon lama. Naikkan versi tersebut pada `public/index.html` dan `public/manifest.json` saat desain ikon berubah.
+
+## Temuan audit dan perbaikan
+
+- Navigasi terduplikasi, listener scroll berulang, dan context proyek yang dimutasi saat render diganti dengan satu sumber navigasi, listener dengan cleanup, serta props proyek langsung.
+- Filter pencarian/kategori kini digabung, pagination direset saat filter berubah, dan hasil kosong dijelaskan.
+- Heading, landmark, label form, tautan sosial, fokus keyboard, tombol galeri, dan preferensi reduced motion diperbaiki.
+- Tipografi menggunakan satu font variabel WOFF2, spasi dan warna memakai token bersama, serta grid responsif menyusut tanpa ukuran tetap yang memaksa overflow.
+- Metadata template diganti menggunakan konten pemilik portofolio. Aset favicon kini lokal.
+- Kode template yang tidak pernah dirender (modal, metrik contoh, dan data proyek contoh) serta CSS hasil generate yang kedaluwarsa dihapus. Tidak ada bagian halaman aktif yang dihapus.
+- Tes banner lama mengharapkan nama pemilik template; tes diperbarui ke identitas asli dan ditambah regresi navigasi serta filter proyek.
+
+Toolchain Create React App yang ada dipertahankan agar perubahan tidak sekaligus menjadi migrasi framework/dependensi.
+
+## Hasil verifikasi lokal
+
+- **Lint:** lulus dengan `--max-warnings=0`.
+- **Tes:** 5 tes pada 3 suite lulus.
+- **Build:** produksi berhasil; path aset dan berkas deploy tersedia.
+- **Browser:** halaman utama diperiksa pada 320, 768, dan 1280 piksel; detail dan About juga diperiksa pada 390 piksel. Tidak ditemukan overflow horizontal pada halaman/ukuran yang diuji. Tema terang/gelap, navigasi mobile, galeri, label thumbnail, siklus fokus, Escape, pengembalian fokus, redirect URL lama, refresh detail, dan ID proyek tidak valid diperiksa.
+- **Konten:** data proyek dibandingkan dengan HEAD dengan mengabaikan perubahan import gambar; teks, fakta, ID, dan tautan identik. Data profil, pendidikan, serta keterampilan juga identik.
+
+Build/lint masih menampilkan pemberitahuan database Browserslist lama dari dependensi yang sudah ada. Pemeriksaan browser mencatat nol warning/error konsol. Deploy GitHub Pages belum dijalankan dari workspace ini; pengaturan Pages di akun GitHub belum diverifikasi.

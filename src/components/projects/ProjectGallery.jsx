@@ -1,114 +1,38 @@
-import React, { useState, useContext } from 'react';
-import SingleProjectContext from '../../context/SingleProjectContext';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation } from 'swiper/modules';
-import Thumbnails from "yet-another-react-lightbox/plugins/thumbnails";
-import Lightbox from 'yet-another-react-lightbox';
-import { Oval } from 'react-loader-spinner';
+import { A11y, Navigation, Keyboard } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
-import 'yet-another-react-lightbox/styles.css';
-import "yet-another-react-lightbox/plugins/thumbnails.css";
+
+const ProjectLightbox = lazy(() => import('./ProjectLightbox'));
 
 const ProjectGallery = ({ project }) => {
-	const { singleProjectData } = useContext(SingleProjectContext);
-	const [lightboxOpen, setLightboxOpen] = useState(false);
-	const [currentIndex, setCurrentIndex] = useState(0);
-
-	const [imageLoading, setImageLoading] = useState(true);
-
-	const handleImageLoaded = () => {
-		setImageLoading(false);
-	};
-
-	if (!project) return null;
-
-	singleProjectData.ProjectImages = project.ProjectImages;
-
-	const handleImageClick = (index) => {
-		setCurrentIndex(index);
-		setLightboxOpen(true);
-	};
-
+	const [currentIndex, setCurrentIndex] = useState(-1);
+	const trigger = useRef(null);
+	useEffect(() => {
+		if (currentIndex < 0) trigger.current?.focus({ preventScroll: true });
+	}, [currentIndex]);
+	const images = project.ProjectImages;
+	const imageButton = (image, index) => (
+		<button className="gallery-image" type="button" onClick={(event) => {
+			trigger.current = event.currentTarget;
+			setCurrentIndex(index);
+		}} aria-label={'Enlarge ' + project.title + ' screenshot ' + (index + 1)}>
+			<img src={image.img} alt={image.title || project.title + ' — screenshot ' + (index + 1)} width="780" height="480" loading="lazy" decoding="async" />
+			<span>View image</span>
+		</button>
+	);
 	return (
-		<div className="mt-12">
-			{singleProjectData.ProjectImages.length > 3 ? (
-				<Swiper
-					modules={[Navigation]}
-					spaceBetween={16}
-					slidesPerView={1}
-					breakpoints={{
-						640: {
-							slidesPerView: 2, 
-							spaceBetween: 20,
-						},
-						1024: {
-							slidesPerView: 3,
-							spaceBetween: 30,
-						},
-					}}
-					navigation
-					className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
-				>
-					{singleProjectData.ProjectImages.map((img, index) => (
-						<SwiperSlide key={img.id} className="w-full">
-							{imageLoading && (
-								<div className="flex justify-center items-center h-44">
-									<Oval color="#2563EB" height={50} width={50} />
-								</div>
-							)}
-							<img
-								src={img.img}
-								className="w-full h-full rounded-xl cursor-pointer shadow-lg object-cover"
-								alt={img.title}
-								onLoad={handleImageLoaded}
-								style={{ 
-									height: '200px',
-									transition: 'transform 0.5s ease',
-									display: `${imageLoading ? 'none' : 'block'}`, 
-								}}
-								onMouseEnter={(e) => {
-									e.currentTarget.style.transform = 'scale(1.05)';
-								}}
-								onMouseLeave={(e) => {
-									e.currentTarget.style.transform = 'scale(1)';
-								}}
-								onClick={() => handleImageClick(index)}
-							/>
-						</SwiperSlide>
-					))}
+		<section className="project-gallery" aria-label={project.title + ' screenshots'}>
+			{images.length > 3 ? (
+				<Swiper modules={[Navigation, Keyboard, A11y]} navigation keyboard={{ enabled: currentIndex < 0, onlyInViewport: true }} speed={window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 0 : 250} spaceBetween={20} slidesPerView={1} breakpoints={{ 640: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } }}>
+					{images.map((image, index) => <SwiperSlide key={image.id}>{imageButton(image, index)}</SwiperSlide>)}
 				</Swiper>
-			) : (
-				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-					{singleProjectData.ProjectImages.map((img, index) => (
-						<div key={img.id} className="w-full">
-							<img
-								src={img.img}
-								className="w-full h-full rounded-xl cursor-pointer shadow-lg object-cover"
-								alt={img.title}
-								style={{ height: '200px' }}
-								onClick={() => handleImageClick(index)}
-							/>
-						</div>
-					))}
-				</div>
-			)}
-
-			{lightboxOpen && (
-				<Lightbox
-					plugins={[Thumbnails]}
-					open={lightboxOpen}
-					index={currentIndex}
-					close={() => setLightboxOpen(false)}
-					slides={singleProjectData.ProjectImages.map((img) => ({
-						src: img.img,
-						alt: img.title,
-						thumbnail: img.thumbnail || img.img,
-					}))}
-					options={{ thumbnails: true }}
-				/>
-			)}
-		</div>
+			) : <div className="gallery-grid">{images.map((image, index) => <div key={image.id}>{imageButton(image, index)}</div>)}</div>}
+			{currentIndex >= 0 && <Suspense fallback={<p role="status">Loading image viewer…</p>}>
+				<ProjectLightbox images={images} title={project.title} index={currentIndex} onClose={() => setCurrentIndex(-1)} />
+			</Suspense>}
+		</section>
 	);
 };
 

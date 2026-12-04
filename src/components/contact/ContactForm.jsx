@@ -1,82 +1,28 @@
-import Button from '../reusable/Button';
+import { useState } from 'react';
 import FormInput from '../reusable/FormInput';
 
 const ContactForm = () => {
+	const [status, setStatus] = useState('');
 	return (
-		<div className="w-full lg:w-1/2">
-			<div className="leading-loose">
-				<form
-					onSubmit={(e) => {
-						e.preventDefault();
-						const fullName = e.target.elements.name.value;
-						const email = e.target.elements.email.value;
-						const subject = e.target.elements.subject.value;
-						const message = e.target.elements.message.value;
-
-						const mailtoLink = `mailto:workmail.khaidar@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Name: ${fullName}\nEmail: ${email}\n\n${message}`)}`;
-
-						window.location.href = mailtoLink;
-					}}
-					className="max-w-xl m-4 p-6 sm:p-10 bg-secondary-light dark:bg-secondary-dark rounded-xl shadow-xl text-left"
-				>
-					<p className="font-general-medium text-primary-dark dark:text-primary-light text-2xl mb-8">
-						Contact Form
-					</p>
-					<FormInput
-						inputLabel="Full Name"
-						labelFor="name"
-						inputType="text"
-						inputId="name"
-						inputName="name"
-						placeholderText="Your Name"
-						ariaLabelName="Name"
-					/>
-					<FormInput
-						inputLabel="Email"
-						labelFor="email"
-						inputType="email"
-						inputId="email"
-						inputName="email"
-						placeholderText="Your email"
-						ariaLabelName="Email"
-					/>
-					<FormInput
-						inputLabel="Subject"
-						labelFor="subject"
-						inputType="text"
-						inputId="subject"
-						inputName="subject"
-						placeholderText="Subject"
-						ariaLabelName="Subject"
-					/>
-
-					<div className="mt-6">
-						<label
-							className="block text-lg text-primary-dark dark:text-primary-light mb-2"
-							htmlFor="message"
-						>
-							Message
-						</label>
-						<textarea
-							className="w-full px-5 py-2 border border-gray-300 dark:border-primary-dark border-opacity-50 text-primary-dark dark:text-secondary-light bg-ternary-light dark:bg-ternary-dark rounded-md shadow-sm text-md"
-							id="message"
-							name="message"
-							cols="14"
-							rows="6"
-							aria-label="Message"
-						></textarea>
-					</div>
-
-					<div className="font-general-medium w-40 px-4 py-2.5 text-white text-center font-medium tracking-wider bg-indigo-500 hover:bg-indigo-600 focus:ring-1 focus:ring-indigo-900 rounded-lg mt-6 duration-500">
-						<Button
-							title="Send Message"
-							type="submit"
-							aria-label="Send Message"
-						/>
-					</div>
-				</form>
+		<form className="contact-form" aria-labelledby="contact-form-heading" onSubmit={(event) => {
+			event.preventDefault();
+			const fields = new FormData(event.currentTarget);
+			const body = 'Name: ' + fields.get('name') + '\nEmail: ' + fields.get('email') + '\n\n' + fields.get('message');
+			window.location.href = 'mailto:workmail.khaidar@gmail.com?subject=' + encodeURIComponent(fields.get('subject')) + '&body=' + encodeURIComponent(body);
+			setStatus('Your email app will open with this message. Complete sending there, or email workmail.khaidar@gmail.com directly.');
+		}}>
+			<h2 id="contact-form-heading">Contact Form</h2>
+			<FormInput inputLabel="Full Name" inputType="text" inputId="name" inputName="name" placeholderText="Your Name" autoComplete="name" />
+			<FormInput inputLabel="Email" inputType="email" inputId="email" inputName="email" placeholderText="Your email" autoComplete="email" />
+			<FormInput inputLabel="Subject" inputType="text" inputId="subject" inputName="subject" placeholderText="Subject" />
+			<div className="form-field">
+				<label htmlFor="message">Message</label>
+				<textarea id="message" name="message" rows="6" required />
 			</div>
-		</div>
+			<button className="button button-primary" type="submit">Send Message</button>
+			<p className="form-note">Opens your email app to send the message.</p>
+			<p role="status" className="form-status">{status}</p>
+		</form>
 	);
 };
 

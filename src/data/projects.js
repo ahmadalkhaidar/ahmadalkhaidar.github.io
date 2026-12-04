@@ -1,44 +1,45 @@
 // Dimension Recomended: 780x680
-import Funnelspro from '../images/project/funnelspro.jpg';
+import Funnelspro from '../images/project/previews/funnelspro.jpg';
 import Funnelspro1 from '../images/project/funnelspro-1.png';
 import Funnelspro2 from '../images/project/funnelspro-2.png';
 import Funnelspro3 from '../images/project/funnelspro-3.png';
 import Funnelspro4 from '../images/project/funnelspro-4.png';
 
-import UCCareerCenterApp from '../images/project/uc_careercenter.jpg';
+import UCCareerCenterApp from '../images/project/previews/uc_careercenter.jpg';
 import UCCareerCenterImage1 from '../images/project/uc_career-7.png';
 import UCCareerCenterImage2 from '../images/project/uc_career-8.png';
 import UCCareerCenterImage3 from '../images/project/uc_career-9.png';
 import UCCareerCenterImage4 from '../images/project/uc_career-10.png';
 
-import UCOCWApp from '../images/project/uc_ocw.png';
+import UCOCWApp from '../images/project/previews/uc_ocw.jpg';
 import UCOCWImage1 from '../images/project/uc_ocw-1.png';
 import UCOCWImage2 from '../images/project/uc_ocw-2.png';
 import UCOCWImage3 from '../images/project/uc_ocw-3.png';
 import UCOCWImage4 from '../images/project/uc_ocw-4.png';
 import UCOCWImage5 from '../images/project/uc_ocw-5.png';
 
-import UCINCADApp from '../images/project/uc_incad.png';
+import UCINCADApp from '../images/project/previews/uc_incad.jpg';
 import UCINCAD1 from '../images/project/uc_incad-1.png';
 import UCINCAD2 from '../images/project/uc_incad-2.png';
 import UCINCAD3 from '../images/project/uc_incad-3.png';
 import UCINCAD4 from '../images/project/uc_incad-4.png';
 
-import MbkmCMS from '../images/project/mbkm-cms.png';
+import MbkmCMS from '../images/project/previews/mbkm-cms.jpg';
 import MbkmCMS1 from '../images/project/mbkm-cms-1.png';
 import MbkmCMS2 from '../images/project/mbkm-cms-2.png';
 import MbkmCMS3 from '../images/project/mbkm-cms-3.png';
 import MbkmCMS4 from '../images/project/mbkm-cms-4.png';
 
-import UPJEOFFICEApp from '../images/project/upj_e-office.png';
+import UPJEOFFICEApp from '../images/project/previews/upj_e-office.jpg';
 import UPJEOFFICE1 from '../images/project/upj_e-office-1.png';
 import UPJEOFFICE2 from '../images/project/upj_e-office-2.png';
 import UPJEOFFICE3 from '../images/project/upj_e-office-3.png';
 import UPJEOFFICE4 from '../images/project/upj_e-office-4.png';
 import UPJEOFFICE5 from '../images/project/upj_e-office-5.png';
 import UPJEOFFICE6 from '../images/project/upj_e-office-6.png';
+import UPJEOFFICE7 from '../images/project/upj_e-office-7.png';
 
-import UPJSIMPULApp from '../images/project/upj_simpul.png';
+import UPJSIMPULApp from '../images/project/previews/upj_simpul.jpg';
 import UPJSIMPUL1 from '../images/project/upj_simpul-1.png';
 import UPJSIMPUL2 from '../images/project/upj_simpul-2.png';
 import UPJSIMPUL3 from '../images/project/upj_simpul-3.png';
@@ -46,22 +47,20 @@ import UPJSIMPUL4 from '../images/project/upj_simpul-4.png';
 import UPJSIMPUL5 from '../images/project/upj_simpul-5.png';
 import UPJSIMPUL6 from '../images/project/upj_simpul-6.png';
 import UPJSIMPUL7 from '../images/project/upj_simpul-7.png';
-import UPJSIMPUL8 from '../images/project/upj_simpul-8.png';
-import UPJSIMPUL9 from '../images/project/upj_simpul-9.png';
 
-import UPJSPAApp from '../images/project/upj_spa.jpeg';
+import UPJSPAApp from '../images/project/previews/upj_spa.jpg';
 import UPJSPA1 from '../images/project/upj_spa-1.png';
 import UPJSPA2 from '../images/project/upj_spa-2.png';
 import UPJSPA3 from '../images/project/upj_spa-3.png';
 
-import MENTORKITAAPP from '../images/project/mentorkita.png';
+import MENTORKITAAPP from '../images/project/previews/mentorkita.jpg';
 import MENTORKITA1 from '../images/project/mentorkita-1.png';
 import MENTORKITA2 from '../images/project/mentorkita-2.png';
 import MENTORKITA3 from '../images/project/mentorkita-3.png';
 import MENTORKITA4 from '../images/project/mentorkita-4.png';
 import MENTORKITA5 from '../images/project/mentorkita-5.png';
 
-import AwarenessGG from '../images/project/my.awarenessgg.com.png';
+import AwarenessGG from '../images/project/previews/my.awarenessgg.com.jpg';
 import AwarenessGG1 from '../images/project/my.awarenessgg.com-1.png';
 import AwarenessGG2 from '../images/project/my.awarenessgg.com-2.png';
 import AwarenessGG3 from '../images/project/my.awarenessgg.com-3.png';
@@ -682,6 +681,11 @@ export const projectsData = [
 				title: null,
 				img: UPJEOFFICE6,
 			},
+			{
+				id: 7,
+				title: null,
+				img: UPJEOFFICE7,
+			},
 		],
 		ProjectInfo: {
 			ClientHeading: 'About Project',
@@ -785,7 +789,7 @@ export const projectsData = [
 					id: 8,
 					title: 'SPA UPJ',
 					img: UPJSPAApp,
-					link: '/projects/6',
+					link: '/projects/8',
 				}
 			],
 		},
@@ -840,16 +844,6 @@ export const projectsData = [
 				id: 7,
 				title: null,
 				img: UPJSIMPUL7,
-			},
-			{
-				id: 8,
-				title: null,
-				img: UPJSIMPUL8,
-			},
-			{
-				id: 9,
-				title: null,
-				img: UPJSIMPUL9,
 			},
 		],
 		ProjectInfo: {
