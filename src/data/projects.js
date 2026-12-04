@@ -53,6 +53,11 @@ import UPJSPA1 from '../images/project/upj_spa-1.png';
 import UPJSPA2 from '../images/project/upj_spa-2.png';
 import UPJSPA3 from '../images/project/upj_spa-3.png';
 
+import ArkoninSPAApp from '../images/project/previews/arkonin_spa.jpg';
+import ArkoninSPALogin from '../images/project/arkonin_spa.png';
+import ArkoninSPARoles from '../images/project/arkonin_spa-1.png';
+import ArkoninSPADashboard from '../images/project/arkonin_spa-2.png';
+
 import MENTORKITAAPP from '../images/project/previews/mentorkita.jpg';
 import MENTORKITA1 from '../images/project/mentorkita-1.png';
 import MENTORKITA2 from '../images/project/mentorkita-2.png';
@@ -70,7 +75,7 @@ import AwarenessGG6 from '../images/project/my.awarenessgg.com-6.png';
 
 // import PropanSalesForce from '../images/project/propan_sales_analyzer.jpg';
 
-export const projectsData = [
+const projectEntries = [
 	{
 		id: 1,
 		title: 'Funnelspro',
@@ -637,7 +642,7 @@ export const projectsData = [
 	},
 	{
 		id: 6,
-		title: 'E-Office UPJ',
+		title: 'E-OFFICE UPJ',
 		category: 'Web Application',
 		img: UPJEOFFICEApp,
 		ProjectHeader: {
@@ -796,7 +801,7 @@ export const projectsData = [
 	},
 	{
 		id: 7,
-		title: 'SiMPUL UPJ',
+		title: 'SiMPUL',
 		category: 'Web Application',
 		img: UPJSIMPULApp,
 		ProjectHeader: {
@@ -1323,5 +1328,100 @@ export const projectsData = [
 
 	
 ];
+
+const arkoninProject = {
+	id: 11,
+	title: 'SPA Arkonin',
+	category: 'Web Application',
+	img: ArkoninSPAApp,
+	ProjectHeader: {
+		title: 'SPA Arkonin',
+		tags: 'Budget Management / Web Application',
+	},
+	ProjectImages: [
+		{
+			id: 1,
+			title: 'SPA Arkonin sign-in page with Google account access',
+			img: ArkoninSPALogin,
+		},
+		{
+			id: 2,
+			title: 'RKAT module and organizational role selection',
+			img: ArkoninSPARoles,
+		},
+		{
+			id: 3,
+			title: 'RKAT budget dashboard with period and unit filters',
+			img: ArkoninSPADashboard,
+		},
+	],
+	ProjectInfo: {
+		ClientHeading: 'About Project',
+		CompanyInfo: [
+			{
+				id: 1,
+				title: 'Name',
+				details: 'Arkonin Budget Disbursement System',
+			},
+			{
+				id: 2,
+				title: 'Website',
+				details: 'https://spa-arkonin.upjhub.com',
+				link: 'https://spa-arkonin.upjhub.com',
+			},
+		],
+		ObjectivesHeading: 'Objective',
+		ObjectivesDetails:
+			'Provide PT Arkonin with a centralized system for budget disbursement requests, approval hierarchies for each organizational unit, and project records with their associated values.',
+		Technologies: [
+			{
+				title: 'Tools & Technologies',
+				techs: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL', 'Bootstrap', 'Tailwind', 'Vite', 'Laravel 12', 'others.'],
+			},
+		],
+		ProjectDetailsHeading: 'Description',
+		ProjectDetails: [
+			{
+				id: 1,
+				details: '<p>SPA Arkonin is a web-based budget disbursement system for PT Arkonin. Its workflow follows a similar approach to SPA UPJ, adapted to the approval hierarchy of each organizational unit. The system also manages project records and their associated project values.</p>',
+			},
+			{
+				id: 2,
+				details: `<h3>Core Features</h3>
+					<ul>
+						<li><strong>Unit-specific approval hierarchies:</strong> Organizes budget request approvals according to the hierarchy defined for each unit.</li>
+						<li><strong>Account and role selection:</strong> Provides Google sign-in for registered accounts and a selection of the organizational roles available to each user.</li>
+						<li><strong>Budget and disbursement management:</strong> Provides access to RKAT budgets, disbursement requests, approvals, and budget transfers.</li>
+						<li><strong>Monitoring and reporting:</strong> Presents budget, disbursement, and remaining budget summaries with period and unit filters, alongside budget realization and RKAT disbursement reports.</li>
+						<li><strong>Project values:</strong> Maintains projects together with their associated values as part of the budget management workflow.</li>
+					</ul>`,
+			},
+			{
+				id: 3,
+				details: '<h3>Planned Integration</h3><p>The planned integration will link project values with RKAT budgets and budget disbursement requests, connecting project information with the budgeting and request process.</p>',
+			},
+		],
+		SocialSharingHeading: '',
+		SocialSharing: [],
+	},
+	RelatedProject: {
+		title: 'Related Projects',
+		Projects: [
+			{
+				id: 8,
+				title: 'SPA UPJ',
+				img: UPJSPAApp,
+				link: '/projects/8',
+			},
+		],
+	},
+};
+
+// Display order is independent of the stable IDs used by detail and related links.
+const portfolioOrder = [1, 2, 9, 11, 7, 4, 3, 5, 6, 8, 10];
+const displayPosition = new Map(portfolioOrder.map((id, index) => [id, index]));
+export const projectsData = [...projectEntries, arkoninProject].sort((first, second) =>
+	(displayPosition.get(first.id) ?? Infinity) - (displayPosition.get(second.id) ?? Infinity)
+);
 
 export default projectsData;

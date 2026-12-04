@@ -40,6 +40,14 @@ Metadata Open Graph tersedia pada HTML awal untuk beranda. Judul dan deskripsi d
 - Untuk membangun ulang turunan gambar di Windows: `powershell -File scripts/optimize-images.ps1`. Aset hasilnya disimpan di repository sehingga build Linux tidak memerlukan System.Drawing.
 - Formulir kontak membuka aplikasi email melalui `mailto:`; pengunjung menyelesaikan pengiriman di aplikasi tersebut.
 
+### Proyek portofolio
+
+Urutan tampilan ditentukan oleh `portfolioOrder` di `src/data/projects.js`. ID proyek tetap menjadi identitas URL dan related links; perubahan urutan tidak memerlukan penomoran ulang. SPA Arkonin memakai ID 11 dan tampil pada posisi keempat.
+
+Konten SPA Arkonin membedakan fitur yang tersedia dari rencana integrasi nilai proyek dengan RKAT dan pengajuan. Peran pengembang serta tanggal proyek tidak ditampilkan sampai datanya tersedia.
+
+Untuk membangun ulang thumbnail Arkonin saja, jalankan `powershell -File scripts/optimize-images.ps1 -ProjectImages arkonin_spa.png`. Menjalankan script tanpa parameter tetap membangun ulang seluruh turunan gambar.
+
 ### Favicon
 
 Favicon memakai monogram A geometris putih pada bidang navy `#142c43`. Sumber yang dapat diedit ada di `public/favicon.svg`, tanpa ketergantungan font.
@@ -63,9 +71,9 @@ Toolchain Create React App yang ada dipertahankan agar perubahan tidak sekaligus
 ## Hasil verifikasi lokal
 
 - **Lint:** lulus dengan `--max-warnings=0`.
-- **Tes:** 5 tes pada 3 suite lulus.
+- **Tes:** 9 tes pada 4 suite lulus, termasuk urutan sebelas proyek, pencarian/filter SPA, dan metadata Arkonin.
 - **Build:** produksi berhasil; path aset dan berkas deploy tersedia.
-- **Browser:** halaman utama diperiksa pada 320, 768, dan 1280 piksel; detail dan About juga diperiksa pada 390 piksel. Tidak ditemukan overflow horizontal pada halaman/ukuran yang diuji. Tema terang/gelap, navigasi mobile, galeri, label thumbnail, siklus fokus, Escape, pengembalian fokus, redirect URL lama, refresh detail, dan ID proyek tidak valid diperiksa.
-- **Konten:** data proyek dibandingkan dengan HEAD dengan mengabaikan perubahan import gambar; teks, fakta, ID, dan tautan identik. Data profil, pendidikan, serta keterampilan juga identik.
+- **Browser:** Home/Projects dan detail SPA Arkonin diperiksa pada desktop, 320, dan 768 piksel. Urutan, pagination, pencarian/filter SPA, tiga gambar, viewer, Escape, pengembalian fokus, related link SPA UPJ, dan refresh detail Arkonin bekerja. Tidak ditemukan overflow pada halaman/ukuran yang diuji; tema terang/gelap juga diperiksa.
+- **Konten:** sepuluh entri proyek lama dibandingkan dengan HEAD melalui AST; fakta, ID, serta tautan tetap sama. Dua judul tampilan mengikuti daftar pengguna. SPA Arkonin memakai metadata yang dikonfirmasi, dengan integrasi nilai proyek ditandai sebagai rencana.
 
 Build/lint masih menampilkan pemberitahuan database Browserslist lama dari dependensi yang sudah ada. Pemeriksaan browser mencatat nol warning/error konsol. Deploy GitHub Pages belum dijalankan dari workspace ini; pengaturan Pages di akun GitHub belum diverifikasi.
