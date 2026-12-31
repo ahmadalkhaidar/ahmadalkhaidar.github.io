@@ -11,7 +11,7 @@ const AppBanner = () => (
 				<p className="hero-description">I have worked as a tech lead, project manager, senior web developer, full-stack developer, backend developer, and mobile developer. I learn quickly, communicate clearly, and work comfortably alone or within a team.</p>
 				<div className="hero-actions">
 					<a className="button button-primary" download="CV - AHMAD AL KHAIDAR.pdf" href="/files/CV - AHMAD AL KHAIDAR.pdf"><FiDownload aria-hidden="true" />Download CV</a>
-					<a className="button button-secondary" href="#projects">Selected work<FiArrowDown aria-hidden="true" /></a>
+					<a className="button button-secondary" href="#/projects">Selected work<FiArrowDown aria-hidden="true" /></a>
 				</div>
 				<dl className="hero-facts">
 					<div><dt>Roles</dt><dd>Tech lead / PM · Full-stack · Backend · Mobile</dd></div>
