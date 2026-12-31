@@ -7,21 +7,28 @@ $publicDirectory = Join-Path $projectRoot 'public'
 [xml]$svg = Get-Content -LiteralPath (Join-Path $publicDirectory 'favicon.svg') -Raw
 $canvasSize = [single]64
 $background = [System.Drawing.ColorTranslator]::FromHtml($svg.svg.rect.fill)
-$foreground = [System.Drawing.ColorTranslator]::FromHtml($svg.svg.path.fill)
 $radius = [single]::Parse($svg.svg.rect.rx, [System.Globalization.CultureInfo]::InvariantCulture)
 
-# Only absolute M/L/Z paths are used by this icon. Read them from the SVG so
-# all exported formats share one editable source of truth.
-$letter = [System.Drawing.Drawing2D.GraphicsPath]::new([System.Drawing.Drawing2D.FillMode]::Alternate)
-foreach ($shape in [regex]::Matches($svg.svg.path.d, 'M([^Z]+)Z')) {
-	$coordinates = ($shape.Groups[1].Value -replace 'L', ' ').Trim() -split '[\s,]+'
-	$points = [System.Collections.Generic.List[System.Drawing.PointF]]::new()
-	for ($index = 0; $index -lt $coordinates.Length; $index += 2) {
-		$x = [single]::Parse($coordinates[$index], [System.Globalization.CultureInfo]::InvariantCulture)
-		$y = [single]::Parse($coordinates[$index + 1], [System.Globalization.CultureInfo]::InvariantCulture)
-		$points.Add([System.Drawing.PointF]::new($x, $y))
+# Only absolute M/L/Z paths are used by this icon. Read every path and its fill
+# from the SVG so all exported formats share one editable source of truth.
+$glyphs = [System.Collections.Generic.List[object]]::new()
+foreach ($pathNode in @($svg.svg.path)) {
+	$glyphPath = [System.Drawing.Drawing2D.GraphicsPath]::new([System.Drawing.Drawing2D.FillMode]::Alternate)
+	foreach ($shape in [regex]::Matches($pathNode.d, 'M([^Z]+)Z')) {
+		$coordinates = ($shape.Groups[1].Value -replace 'L', ' ').Trim() -split '[\s,]+'
+		$points = [System.Collections.Generic.List[System.Drawing.PointF]]::new()
+		for ($index = 0; $index -lt $coordinates.Length; $index += 2) {
+			$x = [single]::Parse($coordinates[$index], [System.Globalization.CultureInfo]::InvariantCulture)
+			$y = [single]::Parse($coordinates[$index + 1], [System.Globalization.CultureInfo]::InvariantCulture)
+			$points.Add([System.Drawing.PointF]::new($x, $y))
+		}
+		$glyphPath.AddPolygon($points.ToArray())
 	}
-	$letter.AddPolygon($points.ToArray())
+	$glyph = [pscustomobject]@{
+		Path = $glyphPath
+		Brush = [System.Drawing.SolidBrush]::new([System.Drawing.ColorTranslator]::FromHtml($pathNode.fill))
+	}
+	$glyphs.Add($glyph)
 }
 
 $tile = [System.Drawing.Drawing2D.GraphicsPath]::new()
@@ -32,7 +39,6 @@ $tile.AddArc(($canvasSize - $diameter), ($canvasSize - $diameter), $diameter, $d
 $tile.AddArc(0, ($canvasSize - $diameter), $diameter, $diameter, 90, 90)
 $tile.CloseFigure()
 $backgroundBrush = [System.Drawing.SolidBrush]::new($background)
-$foregroundBrush = [System.Drawing.SolidBrush]::new($foreground)
 
 function Get-IconPng([int]$size) {
 	# Supersampling keeps the small diagonals clean without loading a font.
@@ -47,7 +53,9 @@ function Get-IconPng([int]$size) {
 		$graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
 		$graphics.ScaleTransform(($renderSize / $canvasSize), ($renderSize / $canvasSize))
 		$graphics.FillPath($backgroundBrush, $tile)
-		$graphics.FillPath($foregroundBrush, $letter)
+		foreach ($glyph in $glyphs) {
+			$graphics.FillPath($glyph.Brush, $glyph.Path)
+		}
 		$outputGraphics.Clear([System.Drawing.Color]::Transparent)
 		$outputGraphics.CompositingMode = [System.Drawing.Drawing2D.CompositingMode]::SourceCopy
 		$outputGraphics.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
@@ -106,10 +114,12 @@ try {
 		$iconStream.Dispose()
 	}
 } finally {
-	$foregroundBrush.Dispose()
 	$backgroundBrush.Dispose()
 	$tile.Dispose()
-	$letter.Dispose()
+	foreach ($glyph in $glyphs) {
+		$glyph.Brush.Dispose()
+		$glyph.Path.Dispose()
+	}
 }
 
 $generatedPaths = @($exports.Keys | ForEach-Object { Join-Path $publicDirectory $_ })

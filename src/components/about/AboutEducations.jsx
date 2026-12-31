@@ -5,16 +5,19 @@ import AboutClientSingle from './AboutClientSingle';
 const AboutEducations = () => {
 	const { educationsData, educationsHeading, skillsData, skillsHeading } = useContext(AboutMeContext);
 	const sections = [
-		{ id: 'skills-heading', title: skillsHeading, description: 'Here are some of the technical skills that I have mastered, including programming languages, frameworks, and tools.', items: skillsData },
-		{ id: 'education-heading', title: educationsHeading, description: 'I have studied and am currently studying at the following programs and universities', items: educationsData },
+		{ id: 'skills-heading', kicker: '02 / Capabilities', title: skillsHeading, description: 'Languages, frameworks, and runtimes I use across backend, web, and data work.', items: skillsData },
+		{ id: 'education-heading', kicker: '03 / Background', title: educationsHeading, description: 'Schools, programs, and training that shaped my technical foundation.', items: educationsData },
 	];
 	return sections.map((section) => (
 		<section className="credentials-section" key={section.id} aria-labelledby={section.id}>
-			<div className="section-heading">
+			<div className="credentials-aside">
+				<p className="section-kicker"><span className="mono-label">{section.kicker}</span></p>
 				<h2 id={section.id}>{section.title}</h2>
 				<p>{section.description}</p>
 			</div>
-			<ul className="credentials-grid">{section.items.map((item) => <li key={item.id}><AboutClientSingle title={item.title} image={item.img} /></li>)}</ul>
+			<ul className="credential-list">{section.items.map((item, index) => (
+				<li key={item.id}><AboutClientSingle title={item.title} meta={item.meta} image={item.img} index={index + 1} /></li>
+			))}</ul>
 		</section>
 	));
 };

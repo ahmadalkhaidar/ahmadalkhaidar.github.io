@@ -1,4 +1,5 @@
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
+import { FiArrowLeft } from 'react-icons/fi';
 import ProjectGallery from '../components/projects/ProjectGallery';
 import ProjectHeader from '../components/projects/ProjectHeader';
 import ProjectInfo from '../components/projects/ProjectInfo';
@@ -13,7 +14,8 @@ const ProjectSingle = () => {
 	if (!project) return <NotFound />;
 	return (
 		<article className="container page-section project-detail">
-			<PageMetadata title={project.title} />
+			<PageMetadata title={project.title} description={project.ProjectInfo.ObjectivesDetails} />
+			<Link to="/projects" className="back-link"><FiArrowLeft aria-hidden="true" />All projects</Link>
 			<ProjectHeader project={project} />
 			<ProjectGallery key={project.id} project={project} />
 			<ProjectInfo project={project} />

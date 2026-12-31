@@ -2,8 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { FiMenu, FiMoon, FiSun, FiX } from 'react-icons/fi';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import useThemeSwitcher from '../../hooks/useThemeSwitcher';
-import logoLight from '../../images/logo_transparent.png';
-import logoDark from '../../images/logo_transparent_dark.png';
+import Logo from './Logo';
 
 const navigation = [
 	{ to: '/', label: 'Home' },
@@ -28,7 +27,7 @@ const AppHeader = () => {
 				}
 			}}>
 				<Link to="/" className="brand" aria-label="Ahmad Al Khaidar — Home">
-					<img src={theme === 'dark' ? logoDark : logoLight} alt="Ahmad Al Khaidar" width="80" height="48" />
+					<Logo />
 				</Link>
 				<div id="navigation-links" className={showMenu ? 'nav-links is-open' : 'nav-links'}>
 					{navigation.map(({ to, label }) => (

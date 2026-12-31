@@ -11,31 +11,37 @@ export const skillsData = [
     {
         id: 1,
         title: 'CodeIgniter',
+        meta: 'PHP framework',
         img: CodeIgniter,
     },
     {
 		id: 2,
 		title: 'Laravel',
+		meta: 'PHP framework',
 		img: Laravel,
 	},
     {
         id: 3,
         title: 'Go',
+        meta: 'Backend language',
         img: Go,
     },
     {
         id: 4,
-        title: 'NodeJS',
+        title: 'Node.js',
+        meta: 'JavaScript runtime',
         img: NodeJS,
     },
     {
         id: 5,
         title: 'Java',
+        meta: 'Language',
         img: Java,
     },
     {
         id: 6,
         title: 'Python',
+        meta: 'Language',
         img: Python,
     },
 ]

@@ -48,13 +48,15 @@ Konten SPA Arkonin membedakan fitur yang tersedia dari rencana integrasi nilai p
 
 Untuk membangun ulang thumbnail Arkonin saja, jalankan `powershell -File scripts/optimize-images.ps1 -ProjectImages arkonin_spa.png`. Menjalankan script tanpa parameter tetap membangun ulang seluruh turunan gambar.
 
-### Favicon
+### Logo dan favicon
 
-Favicon memakai monogram A geometris putih pada bidang navy `#142c43`. Sumber yang dapat diedit ada di `public/favicon.svg`, tanpa ketergantungan font.
+Identitas visual memakai mark **A dengan kursor** (`A▮`): monogram A geometris warna bone dan blok kursor oranye di atas bidang ink `#17191b`. Sumber vektor ada di `public/favicon.svg` dan `public/logo.svg`; lockup horizontal tersedia di `public/logo-full.svg` (latar terang) dan `public/logo-full-dark.svg` (latar gelap). Header dan footer memakai SVG inline di `src/components/shared/Logo.jsx` sehingga mark otomatis menyesuaikan tema lewat token CSS.
 
-Paketnya meliputi SVG, ICO 16/32/48 piksel, PNG 16/32/192/512 piksel, dan Apple Touch Icon 180 piksel. Untuk membangun ulang hasil ekspor di Windows, jalankan `powershell -File scripts/generate-favicons.ps1`. File hasil ekspor disimpan di repository; build produksi tidak memerlukan alat konversi gambar.
+Palet situs memakai kertas hangat, ink, dan aksen oranye dengan garis rambut serta kartu datar; token warna, fokus, dan reduced motion tetap di `src/css/App.css`. Tipografi memakai General Sans variabel dan stack monospace sistem untuk label teknis.
 
-Referensi ikon menggunakan versi `?v=a1` untuk menyegarkan cache favicon lama. Naikkan versi tersebut pada `public/index.html` dan `public/manifest.json` saat desain ikon berubah.
+Favicon diekspor dari geometri SVG yang sama (tanpa ketergantungan font) ke `favicon.ico` 16/32/48 piksel, PNG 16/32/192/512 piksel, dan Apple Touch Icon 180 piksel. Untuk membangun ulang hasil ekspor di Windows, jalankan `powershell -File scripts/generate-favicons.ps1`. File hasil ekspor disimpan di repository; build produksi tidak memerlukan alat konversi gambar.
+
+Referensi ikon menggunakan versi `?v=a2` untuk menyegarkan cache favicon lama. Naikkan versi tersebut pada `public/index.html` dan `public/manifest.json` saat desain ikon berubah.
 
 ## Temuan audit dan perbaikan
 
@@ -71,9 +73,10 @@ Toolchain Create React App yang ada dipertahankan agar perubahan tidak sekaligus
 ## Hasil verifikasi lokal
 
 - **Lint:** lulus dengan `--max-warnings=0`.
-- **Tes:** 9 tes pada 4 suite lulus, termasuk urutan sebelas proyek, pencarian/filter SPA, dan metadata Arkonin.
+- **Tes:** 9 tes pada 4 suite lulus, termasuk urutan sebelas proyek, pencarian/filter SPA, metadata Arkonin, dan judul banner baru.
 - **Build:** produksi berhasil; path aset dan berkas deploy tersedia.
-- **Browser:** Home/Projects dan detail SPA Arkonin diperiksa pada desktop, 320, dan 768 piksel. Urutan, pagination, pencarian/filter SPA, tiga gambar, viewer, Escape, pengembalian fokus, related link SPA UPJ, dan refresh detail Arkonin bekerja. Tidak ditemukan overflow pada halaman/ukuran yang diuji; tema terang/gelap juga diperiksa.
-- **Konten:** sepuluh entri proyek lama dibandingkan dengan HEAD melalui AST; fakta, ID, serta tautan tetap sama. Dua judul tampilan mengikuti daftar pengguna. SPA Arkonin memakai metadata yang dikonfirmasi, dengan integrasi nilai proyek ditandai sebagai rencana.
+- **Browser:** Home, Projects, detail SPA Arkonin, About, dan Contact diperiksa pada desktop, tablet 768 px, serta mobile 390 px dan 320 px dalam tema terang dan gelap. Menu mobile terbuka tanpa overflow horizontal; `scrollWidth` sama dengan lebar viewport pada 390/320 px.
+- **Output produksi:** `yarn preview` di `127.0.0.1:4173` memuat beranda dan detail `/#/projects/11` tanpa error konsol.
+- **Konten:** fakta, ID, dan tautan proyek tetap bersumber dari `src/data/`; bio About diringkas menjadi dua paragraf tanpa menghilangkan peran yang pernah dijalani.
 
-Build/lint masih menampilkan pemberitahuan database Browserslist lama dari dependensi yang sudah ada. Pemeriksaan browser mencatat nol warning/error konsol. Deploy GitHub Pages belum dijalankan dari workspace ini; pengaturan Pages di akun GitHub belum diverifikasi.
+Build/lint masih menampilkan pemberitahuan database Browserslist lama dari dependensi yang sudah ada. Deploy GitHub Pages belum dijalankan dari workspace ini; pengaturan Pages di akun GitHub belum diverifikasi.

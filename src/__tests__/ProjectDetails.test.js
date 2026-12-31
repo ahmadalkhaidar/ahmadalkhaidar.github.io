@@ -9,7 +9,7 @@ test('shows confirmed Arkonin details and the planned integration without invent
 
 	expect(screen.getByRole('heading', { level: 1, name: 'SPA Arkonin' })).toBeInTheDocument();
 	expect(screen.getByRole('link', { name: 'https://spa-arkonin.upjhub.com' })).toHaveAttribute('href', 'https://spa-arkonin.upjhub.com');
-	expect(screen.getByText('HTML, CSS, JavaScript, PHP, MySQL, Bootstrap, Tailwind, Vite')).toBeInTheDocument();
+	expect(screen.getByText('HTML, CSS, JavaScript, PHP, MySQL, Bootstrap, Tailwind, Vite, Laravel 12, others.')).toBeInTheDocument();
 	expect(screen.getByRole('heading', { name: 'Planned Integration' })).toBeInTheDocument();
 	expect(screen.getByText(/The planned integration will link project values with RKAT budgets and budget disbursement requests/)).toBeInTheDocument();
 	expect(screen.queryByText('As')).not.toBeInTheDocument();

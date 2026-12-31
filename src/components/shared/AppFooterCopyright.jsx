@@ -1,5 +1,5 @@
 const AppFooterCopyright = () => (
-	<p className="footer-credit">Created by <b>Ahmad Al Khaidar</b> with <b>React &amp; Tailwind CSS</b>.</p>
+	<p className="footer-credit">© {new Date().getFullYear()} <b>Ahmad Al Khaidar</b>. Built with <b>React &amp; Tailwind CSS</b>.</p>
 );
 
 export default AppFooterCopyright;
